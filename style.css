@@ -1,0 +1,1190 @@
+/* ============================================
+   Modern, Responsive DOM Lab Stylesheet
+   ============================================ */
+
+/* CSS Variables for Easy Theming */
+:root {
+    --primary-color: #667eea;
+    --secondary-color: #764ba2;
+    --accent-color: #f093fb;
+    --success-color: #10b981;
+    --danger-color: #ef4444;
+    --warning-color: #f59e0b;
+    --info-color: #3b82f6;
+    
+    --text-primary: #1f2937;
+    --text-secondary: #6b7280;
+    --text-light: #9ca3af;
+    
+    --bg-primary: #ffffff;
+    --bg-secondary: #f9fafb;
+    --bg-tertiary: #f3f4f6;
+    
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    --shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    
+    --border-radius: 12px;
+    --border-radius-lg: 16px;
+    --border-radius-xl: 20px;
+    
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-fast: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Global Reset & Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
+    padding: 20px;
+    color: var(--text-primary);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Animated Background Pattern */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+}
+
+/* ============================================
+   Main Header Styles
+   ============================================ */
+.main-header {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: var(--border-radius-lg);
+    padding: 50px 40px;
+    margin-bottom: 40px;
+    box-shadow: var(--shadow-xl);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.main-header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, var(--primary-color), var(--secondary-color), var(--accent-color));
+}
+
+.main-header h1 {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 20px;
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+}
+
+.main-header .intro-text {
+    font-size: clamp(1.125rem, 2.5vw, 1.375rem);
+    color: var(--text-secondary);
+    line-height: 1.8;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* ============================================
+   Task Section Styles
+   ============================================ */
+.task-section {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: var(--border-radius-lg);
+    padding: 40px;
+    margin-bottom: 30px;
+    box-shadow: var(--shadow-xl);
+    transition: var(--transition);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    position: relative;
+    overflow: hidden;
+}
+
+.task-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary-color), var(--secondary-color), var(--accent-color));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.5s ease;
+}
+
+.task-section:hover::before {
+    transform: scaleX(1);
+}
+
+.task-section:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-2xl);
+}
+
+.task-section h2 {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 25px;
+    font-size: clamp(1.5rem, 4vw, 2rem);
+    font-weight: 700;
+    padding-bottom: 15px;
+    border-bottom: 3px solid;
+    border-image: linear-gradient(90deg, var(--primary-color), var(--secondary-color)) 1;
+    position: relative;
+}
+
+.task-section h3 {
+    color: var(--primary-color);
+    font-size: clamp(1.25rem, 3vw, 1.75rem);
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+/* ============================================
+   Task 1 Styles
+   ============================================ */
+.intro-text {
+    font-size: clamp(1rem, 2vw, 1.125rem);
+    margin: 20px 0;
+    color: var(--text-secondary);
+    line-height: 1.8;
+}
+
+.demo-button {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    border: none;
+    padding: 14px 28px;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    font-size: clamp(0.875rem, 1.5vw, 1rem);
+    font-weight: 600;
+    margin: 10px 8px;
+    transition: var(--transition);
+    box-shadow: var(--shadow-md);
+    position: relative;
+    overflow: hidden;
+}
+
+.demo-button::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.demo-button:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+.demo-button:hover {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: var(--shadow-lg);
+}
+
+.demo-button:active {
+    transform: translateY(0) scale(0.98);
+}
+
+.demo-list {
+    list-style: none;
+    margin-top: 25px;
+}
+
+.demo-list .list-item {
+    padding: 16px 20px;
+    margin: 10px 0;
+    background: linear-gradient(135deg, var(--bg-secondary), var(--bg-tertiary));
+    border-radius: var(--border-radius);
+    border-left: 4px solid var(--primary-color);
+    transition: var(--transition);
+    font-weight: 500;
+    box-shadow: var(--shadow-sm);
+}
+
+.demo-list .list-item:hover {
+    transform: translateX(8px);
+    box-shadow: var(--shadow-md);
+    background: linear-gradient(135deg, #ffffff, var(--bg-secondary));
+}
+
+/* ============================================
+   Task 2 Styles
+   ============================================ */
+#content-paragraph {
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    padding: 20px;
+    background: linear-gradient(135deg, var(--bg-secondary), var(--bg-tertiary));
+    border-radius: var(--border-radius);
+    margin: 20px 0;
+    min-height: 60px;
+    border: 2px solid transparent;
+    transition: var(--transition);
+    line-height: 1.8;
+}
+
+#content-paragraph:hover {
+    border-color: var(--primary-color);
+    box-shadow: var(--shadow-md);
+}
+
+#text-length {
+    font-weight: 600;
+    color: var(--primary-color);
+    margin-top: 20px;
+    font-size: clamp(0.875rem, 1.5vw, 1rem);
+}
+
+#length-value {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 700;
+    font-size: 1.2em;
+}
+
+/* ============================================
+   Task 3 Styles
+   ============================================ */
+.styling-box {
+    padding: 40px;
+    margin: 25px 0;
+    border-radius: var(--border-radius-lg);
+    background: linear-gradient(135deg, var(--bg-secondary), var(--bg-tertiary));
+    transition: var(--transition);
+    min-height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid transparent;
+    box-shadow: var(--shadow-md);
+}
+
+.styling-box:hover {
+    border-color: var(--primary-color);
+    box-shadow: var(--shadow-lg);
+}
+
+.styling-box p {
+    font-size: clamp(1.125rem, 2.5vw, 1.5rem);
+    font-weight: 500;
+    transition: var(--transition);
+    text-align: center;
+}
+
+.button-group {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.button-group button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    font-size: clamp(0.875rem, 1.5vw, 0.9375rem);
+    font-weight: 600;
+    transition: var(--transition);
+    box-shadow: var(--shadow-md);
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+
+#change-color-btn {
+    background: linear-gradient(135deg, #f093fb, #f5576c);
+}
+
+#change-bg-btn {
+    background: linear-gradient(135deg, #4facfe, #00f2fe);
+}
+
+#increase-font-btn {
+    background: linear-gradient(135deg, #43e97b, #38f9d7);
+}
+
+#decrease-font-btn {
+    background: linear-gradient(135deg, #fa709a, #fee140);
+}
+
+#toggle-class-btn {
+    background: linear-gradient(135deg, #ffecd2, #fcb69f);
+    color: var(--text-primary);
+}
+
+.button-group button::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.5s, height 0.5s;
+}
+
+.button-group button:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+.button-group button:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lg);
+}
+
+.button-group button:active {
+    transform: translateY(-1px);
+}
+
+.highlight {
+    background: linear-gradient(135deg, #ffd700, #ffed4e) !important;
+    color: var(--text-primary) !important;
+    font-weight: 700 !important;
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.6) !important;
+    border: 2px solid #ffc107 !important;
+}
+
+/* ============================================
+   Task 4 Styles
+   ============================================ */
+.event-box {
+    padding: 50px 40px;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color), var(--accent-color));
+    color: white;
+    border-radius: var(--border-radius-lg);
+    text-align: center;
+    cursor: pointer;
+    margin: 25px 0;
+    transition: var(--transition);
+    user-select: none;
+    box-shadow: var(--shadow-lg);
+    position: relative;
+    overflow: hidden;
+}
+
+.event-box::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+    transform: scale(0);
+    transition: transform 0.6s;
+}
+
+.event-box:hover::before {
+    transform: scale(1);
+}
+
+.event-box:hover {
+    transform: scale(1.03);
+    box-shadow: var(--shadow-xl);
+}
+
+.event-box:active {
+    transform: scale(0.98);
+}
+
+.event-box p {
+    font-size: clamp(1.125rem, 2.5vw, 1.5rem);
+    font-weight: 600;
+    position: relative;
+    z-index: 1;
+}
+
+#keyboard-input {
+    width: 100%;
+    padding: 16px 20px;
+    font-size: clamp(0.9375rem, 1.5vw, 1rem);
+    border: 2px solid var(--primary-color);
+    border-radius: var(--border-radius);
+    margin: 20px 0;
+    transition: var(--transition);
+    background: var(--bg-primary);
+    font-family: 'Poppins', sans-serif;
+}
+
+#keyboard-input:focus {
+    outline: none;
+    border-color: var(--secondary-color);
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    transform: translateY(-2px);
+}
+
+.event-info {
+    background: linear-gradient(135deg, var(--bg-secondary), var(--bg-tertiary));
+    padding: 20px;
+    border-radius: var(--border-radius);
+    margin-top: 20px;
+    box-shadow: var(--shadow-md);
+}
+
+.event-info p {
+    margin: 8px 0;
+    font-weight: 600;
+    font-size: clamp(0.875rem, 1.5vw, 1rem);
+}
+
+.event-info span {
+    color: var(--primary-color);
+    font-weight: 500;
+    background: rgba(102, 126, 234, 0.1);
+    padding: 4px 12px;
+    border-radius: 6px;
+    display: inline-block;
+}
+
+/* ============================================
+   Task 5 Styles
+   ============================================ */
+.input-group {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+}
+
+.input-group input {
+    flex: 1;
+    min-width: 200px;
+    padding: 16px 20px;
+    font-size: clamp(0.9375rem, 1.5vw, 1rem);
+    border: 2px solid var(--primary-color);
+    border-radius: var(--border-radius);
+    transition: var(--transition);
+    background: var(--bg-primary);
+    font-family: 'Poppins', sans-serif;
+}
+
+.input-group input:focus {
+    outline: none;
+    border-color: var(--secondary-color);
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    transform: translateY(-2px);
+}
+
+.input-group button {
+    padding: 16px 28px;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    border: none;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    font-weight: 600;
+    font-size: clamp(0.9375rem, 1.5vw, 1rem);
+    transition: var(--transition);
+    box-shadow: var(--shadow-md);
+}
+
+.input-group button:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+}
+
+.dynamic-list {
+    list-style: none;
+    margin-top: 25px;
+}
+
+.dynamic-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 20px;
+    margin: 12px 0;
+    background: linear-gradient(135deg, var(--bg-secondary), var(--bg-tertiary));
+    border-radius: var(--border-radius);
+    border-left: 4px solid var(--primary-color);
+    transition: var(--transition);
+    box-shadow: var(--shadow-sm);
+}
+
+.dynamic-list li:hover {
+    background: linear-gradient(135deg, #ffffff, var(--bg-secondary));
+    transform: translateX(8px);
+    box-shadow: var(--shadow-md);
+}
+
+.delete-btn {
+    background: linear-gradient(135deg, var(--danger-color), #dc2626);
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: clamp(0.8125rem, 1.5vw, 0.875rem);
+    font-weight: 600;
+    transition: var(--transition);
+    box-shadow: var(--shadow-sm);
+}
+
+.delete-btn:hover {
+    transform: scale(1.1);
+    box-shadow: var(--shadow-md);
+}
+
+/* ============================================
+   Task 6 Styles
+   ============================================ */
+.traverse-list {
+    list-style: none;
+    margin: 25px 0;
+}
+
+.traverse-item {
+    padding: 18px 22px;
+    margin: 10px 0;
+    background: linear-gradient(135deg, var(--bg-secondary), var(--bg-tertiary));
+    border-radius: var(--border-radius);
+    border-left: 4px solid var(--primary-color);
+    transition: var(--transition);
+    font-weight: 500;
+    box-shadow: var(--shadow-sm);
+}
+
+.traverse-item:hover {
+    background: linear-gradient(135deg, #ffffff, var(--bg-secondary));
+    transform: translateX(8px);
+    box-shadow: var(--shadow-md);
+}
+
+#middle-item {
+    background: linear-gradient(135deg, #fff3cd, #ffe69c);
+    border-left-color: var(--warning-color);
+    font-weight: 700;
+    box-shadow: var(--shadow-md);
+}
+
+#traverse-btn {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    border: none;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    font-weight: 600;
+    font-size: clamp(0.9375rem, 1.5vw, 1rem);
+    transition: var(--transition);
+    box-shadow: var(--shadow-md);
+    margin-top: 15px;
+}
+
+#traverse-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+}
+
+.traverse-results {
+    background: linear-gradient(135deg, var(--bg-secondary), var(--bg-tertiary));
+    padding: 20px;
+    border-radius: var(--border-radius);
+    margin-top: 20px;
+    font-family: 'Courier New', monospace;
+    font-size: clamp(0.8125rem, 1.5vw, 0.875rem);
+    max-height: 400px;
+    overflow-y: auto;
+    box-shadow: var(--shadow-md);
+    border: 1px solid rgba(102, 126, 234, 0.1);
+}
+
+.traverse-results pre {
+    margin: 8px 0;
+    color: var(--text-primary);
+    line-height: 1.6;
+}
+
+/* ============================================
+   Task 7 Styles
+   ============================================ */
+.validation-form {
+    max-width: 550px;
+    margin: 25px 0;
+}
+
+.form-group {
+    margin-bottom: 24px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: var(--text-primary);
+    font-size: clamp(0.9375rem, 1.5vw, 1rem);
+}
+
+.form-group input {
+    width: 100%;
+    padding: 16px 20px;
+    font-size: clamp(0.9375rem, 1.5vw, 1rem);
+    border: 2px solid #e5e7eb;
+    border-radius: var(--border-radius);
+    transition: var(--transition);
+    background: var(--bg-primary);
+    font-family: 'Poppins', sans-serif;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    transform: translateY(-2px);
+}
+
+.form-group input.error {
+    border-color: var(--danger-color);
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+}
+
+.error-message {
+    display: block;
+    color: var(--danger-color);
+    font-size: clamp(0.8125rem, 1.5vw, 0.875rem);
+    margin-top: 8px;
+    min-height: 24px;
+    font-weight: 500;
+}
+
+#submit-btn {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    border: none;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    font-weight: 600;
+    font-size: clamp(0.9375rem, 1.5vw, 1rem);
+    transition: var(--transition);
+    box-shadow: var(--shadow-md);
+    margin-top: 10px;
+}
+
+#submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+}
+
+.success-message {
+    background: linear-gradient(135deg, #d4edda, #c3e6cb);
+    color: #155724;
+    padding: 20px;
+    border-radius: var(--border-radius);
+    margin-top: 20px;
+    display: none;
+    box-shadow: var(--shadow-md);
+    border-left: 4px solid var(--success-color);
+    font-weight: 500;
+}
+
+.success-message.show {
+    display: block;
+    animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ============================================
+   Task 8: ToDo List Styles
+   ============================================ */
+.todo-container {
+    max-width: 650px;
+    margin: 0 auto;
+}
+
+.todo-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.todo-header h3 {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    margin-bottom: 20px;
+    font-weight: 800;
+}
+
+.todo-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    background: linear-gradient(135deg, var(--bg-secondary), var(--bg-tertiary));
+    padding: 20px;
+    border-radius: var(--border-radius);
+    font-weight: 600;
+    box-shadow: var(--shadow-md);
+}
+
+.todo-stats span {
+    color: var(--primary-color);
+    font-size: clamp(0.875rem, 1.5vw, 1rem);
+    text-align: center;
+}
+
+.todo-stats span span {
+    display: block;
+    font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+    font-weight: 700;
+    margin-top: 5px;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.todo-input-section {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+}
+
+.todo-input-section input {
+    flex: 1;
+    min-width: 200px;
+    padding: 16px 20px;
+    font-size: clamp(0.9375rem, 1.5vw, 1rem);
+    border: 2px solid var(--primary-color);
+    border-radius: var(--border-radius);
+    transition: var(--transition);
+    background: var(--bg-primary);
+    font-family: 'Poppins', sans-serif;
+}
+
+.todo-input-section input:focus {
+    outline: none;
+    border-color: var(--secondary-color);
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    transform: translateY(-2px);
+}
+
+.todo-input-section button {
+    padding: 16px 28px;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    border: none;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    font-weight: 600;
+    font-size: clamp(0.9375rem, 1.5vw, 1rem);
+    transition: var(--transition);
+    box-shadow: var(--shadow-md);
+    white-space: nowrap;
+}
+
+.todo-input-section button:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+}
+
+.todo-filters {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    padding: 12px 24px;
+    border: 2px solid var(--primary-color);
+    background: white;
+    color: var(--primary-color);
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    transition: var(--transition);
+    font-weight: 600;
+    font-size: clamp(0.875rem, 1.5vw, 0.9375rem);
+    box-shadow: var(--shadow-sm);
+}
+
+.filter-btn:hover {
+    background: var(--primary-color);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.filter-btn.active {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    border-color: transparent;
+    box-shadow: var(--shadow-md);
+}
+
+.todo-list {
+    list-style: none;
+    margin-bottom: 25px;
+}
+
+.todo-item {
+    display: flex;
+    align-items: center;
+    padding: 18px 20px;
+    margin: 12px 0;
+    background: linear-gradient(135deg, var(--bg-secondary), var(--bg-tertiary));
+    border-radius: var(--border-radius);
+    border-left: 4px solid var(--primary-color);
+    transition: var(--transition);
+    box-shadow: var(--shadow-sm);
+}
+
+.todo-item:hover {
+    background: linear-gradient(135deg, #ffffff, var(--bg-secondary));
+    transform: translateX(8px);
+    box-shadow: var(--shadow-md);
+}
+
+.todo-item.completed {
+    opacity: 0.7;
+    text-decoration: line-through;
+    border-left-color: var(--success-color);
+    background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+}
+
+.todo-item input[type="checkbox"] {
+    margin-right: 15px;
+    width: 22px;
+    height: 22px;
+    cursor: pointer;
+    accent-color: var(--primary-color);
+}
+
+.todo-item-text {
+    flex: 1;
+    font-size: clamp(0.9375rem, 1.5vw, 1rem);
+    font-weight: 500;
+}
+
+.todo-item-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.delete-todo-btn {
+    background: linear-gradient(135deg, var(--danger-color), #dc2626);
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: clamp(0.8125rem, 1.5vw, 0.875rem);
+    font-weight: 600;
+    transition: var(--transition);
+    box-shadow: var(--shadow-sm);
+}
+
+.delete-todo-btn:hover {
+    transform: scale(1.1);
+    box-shadow: var(--shadow-md);
+}
+
+.clear-btn {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(135deg, var(--danger-color), #dc2626);
+    color: white;
+    border: none;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    font-size: clamp(0.9375rem, 1.5vw, 1rem);
+    font-weight: 600;
+    transition: var(--transition);
+    box-shadow: var(--shadow-md);
+}
+
+.clear-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+}
+
+/* ============================================
+   Responsive Design
+   ============================================ */
+
+/* Large Desktop (1400px and up) */
+@media (min-width: 1400px) {
+    .container {
+        max-width: 1320px;
+    }
+    
+    .task-section {
+        padding: 50px;
+    }
+}
+
+/* Desktop (992px to 1399px) */
+@media (max-width: 1399px) {
+    .container {
+        max-width: 1140px;
+    }
+}
+
+/* Tablet (768px to 991px) */
+@media (max-width: 991px) {
+    body {
+        padding: 15px;
+    }
+    
+    .main-header {
+        padding: 40px 30px;
+        margin-bottom: 30px;
+    }
+    
+    .task-section {
+        padding: 30px;
+        margin-bottom: 25px;
+    }
+    
+    .button-group {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .todo-stats {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        padding: 15px;
+    }
+    
+    .input-group {
+        flex-direction: column;
+    }
+    
+    .input-group input,
+    .input-group button {
+        width: 100%;
+    }
+    
+    .todo-input-section {
+        flex-direction: column;
+    }
+    
+    .todo-input-section input,
+    .todo-input-section button {
+        width: 100%;
+    }
+}
+
+/* Mobile Large (576px to 767px) */
+@media (max-width: 767px) {
+    body {
+        padding: 10px;
+    }
+    
+    .main-header {
+        padding: 30px 25px;
+        margin-bottom: 25px;
+    }
+    
+    .task-section {
+        padding: 25px 20px;
+        margin-bottom: 20px;
+        border-radius: var(--border-radius);
+    }
+    
+    .button-group {
+        grid-template-columns: 1fr;
+    }
+    
+    .button-group button {
+        width: 100%;
+    }
+    
+    .todo-stats {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+    
+    .todo-stats span {
+        padding: 10px;
+        background: rgba(255, 255, 255, 0.5);
+        border-radius: 8px;
+    }
+    
+    .todo-filters {
+        flex-direction: column;
+    }
+    
+    .todo-filters .filter-btn {
+        width: 100%;
+    }
+    
+    .event-box {
+        padding: 35px 25px;
+    }
+    
+    .styling-box {
+        padding: 30px 20px;
+    }
+}
+
+/* Mobile Small (up to 575px) */
+@media (max-width: 575px) {
+    body {
+        padding: 8px;
+    }
+    
+    .task-section {
+        padding: 20px 15px;
+    }
+    
+    .main-header {
+        padding: 30px 20px;
+    }
+    
+    .main-header h1 {
+        font-size: 2rem;
+    }
+    
+    .task-section h2 {
+        font-size: 1.25rem;
+    }
+    
+    .demo-button {
+        width: 100%;
+        margin: 8px 0;
+    }
+    
+    .input-group,
+    .todo-input-section {
+        gap: 10px;
+    }
+    
+    .event-info {
+        padding: 15px;
+    }
+    
+    .traverse-results {
+        padding: 15px;
+        font-size: 0.75rem;
+    }
+    
+    .validation-form {
+        max-width: 100%;
+    }
+}
+
+/* Print Styles */
+@media print {
+    body {
+        background: white;
+    }
+    
+    .task-section {
+        break-inside: avoid;
+        box-shadow: none;
+        border: 1px solid #ddd;
+    }
+    
+    button {
+        display: none;
+    }
+}
+
+/* Accessibility Improvements */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* Focus Visible for Keyboard Navigation */
+*:focus-visible {
+    outline: 3px solid var(--primary-color);
+    outline-offset: 2px;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+    width: 12px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-secondary);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+}

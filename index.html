@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM Manipulation Lab</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Main Header Section -->
+        <header class="main-header">
+            <h1 id="main-heading">DOM Manipulation Lab</h1>
+            <p id="main-paragraph" class="intro-text">This is a paragraph for DOM manipulation exercises.</p>
+        </header>
+
+        <!-- Task 1: DOM Structure and Selection -->
+        <section id="task1" class="task-section">
+            <h2>Task 1: DOM Structure and Selection</h2>
+            <button id="task1-button" class="demo-button">Button</button>
+            <ul id="task1-list" class="demo-list">
+                <li class="list-item">List Item 1</li>
+                <li class="list-item">List Item 2</li>
+                <li class="list-item">List Item 3</li>
+            </ul>
+        </section>
+
+        <!-- Task 2: DOM Content Manipulation -->
+        <section id="task2" class="task-section">
+            <h2>Task 2: Content Manipulation</h2>
+            <p id="content-paragraph">Original paragraph text.</p>
+            <button id="update-text-btn">Update Text</button>
+            <button id="append-text-btn">Append Text</button>
+            <p id="text-length">Text Length: <span id="length-value">0</span></p>
+        </section>
+
+        <!-- Task 3: DOM Styling and Class Manipulation -->
+        <section id="task3" class="task-section">
+            <h2>Task 3: Styling and Class Manipulation</h2>
+            <div id="styling-demo" class="styling-box">
+                <p>This text will be styled dynamically</p>
+            </div>
+            <div class="button-group">
+                <button id="change-color-btn">Change Text Color</button>
+                <button id="change-bg-btn">Change Background</button>
+                <button id="increase-font-btn">Increase Font Size</button>
+                <button id="decrease-font-btn">Decrease Font Size</button>
+                <button id="toggle-class-btn">Toggle Highlight Class</button>
+            </div>
+        </section>
+
+        <!-- Task 4: Event Handling and Event Object -->
+        <section id="task4" class="task-section">
+            <h2>Task 4: Event Handling</h2>
+            <div id="event-demo" class="event-box">
+                <p>Click, double-click, or hover over me!</p>
+            </div>
+            <input type="text" id="keyboard-input" placeholder="Type here to see keydown events">
+            <div id="event-info" class="event-info">
+                <p>Event Type: <span id="event-type">-</span></p>
+                <p>Target Element: <span id="event-target">-</span></p>
+                <p>Key Pressed: <span id="event-key">-</span></p>
+            </div>
+        </section>
+
+        <!-- Task 5: Dynamic Element Creation and Removal -->
+        <section id="task5" class="task-section">
+            <h2>Task 5: Dynamic Element Creation</h2>
+            <div class="input-group">
+                <input type="text" id="new-item-input" placeholder="Enter new item">
+                <button id="add-item-btn">Add Item</button>
+            </div>
+            <ul id="dynamic-list" class="dynamic-list">
+                <li>Initial Item 1 <button class="delete-btn">Delete</button></li>
+                <li>Initial Item 2 <button class="delete-btn">Delete</button></li>
+            </ul>
+        </section>
+
+        <!-- Task 6: DOM Traversing -->
+        <section id="task6" class="task-section">
+            <h2>Task 6: DOM Traversing</h2>
+            <ul id="traverse-list" class="traverse-list">
+                <li class="traverse-item">Item 1</li>
+                <li class="traverse-item">Item 2</li>
+                <li class="traverse-item" id="middle-item">Item 3 (Middle)</li>
+                <li class="traverse-item">Item 4</li>
+                <li class="traverse-item">Item 5</li>
+            </ul>
+            <button id="traverse-btn">Log DOM Traversing Results</button>
+            <div id="traverse-results" class="traverse-results"></div>
+        </section>
+
+        <!-- Task 7: Form Handling and Validation -->
+        <section id="task7" class="task-section">
+            <h2>Task 7: Form Handling and Validation</h2>
+            <form id="validation-form" class="validation-form">
+                <div class="form-group">
+                    <label for="name-input">Name:</label>
+                    <input type="text" id="name-input" name="name">
+                    <span class="error-message" id="name-error"></span>
+                </div>
+                <div class="form-group">
+                    <label for="email-input">Email:</label>
+                    <input type="email" id="email-input" name="email">
+                    <span class="error-message" id="email-error"></span>
+                </div>
+                <div class="form-group">
+                    <label for="password-input">Password:</label>
+                    <input type="password" id="password-input" name="password">
+                    <span class="error-message" id="password-error"></span>
+                </div>
+                <button type="submit" id="submit-btn">Submit</button>
+            </form>
+            <div id="form-success" class="success-message"></div>
+        </section>
+
+        <!-- Task 8: Mini DOM Project - ToDo List Application -->
+        <section id="task8" class="task-section">
+            <h2>Task 8: ToDo List Application</h2>
+            <div class="todo-container">
+                <div class="todo-header">
+                    <h3>My ToDo List</h3>
+                    <div class="todo-stats">
+                        <span>Total: <span id="total-count">0</span></span>
+                        <span>Completed: <span id="completed-count">0</span></span>
+                        <span>Pending: <span id="pending-count">0</span></span>
+                    </div>
+                </div>
+                <div class="todo-input-section">
+                    <input type="text" id="todo-input" placeholder="Add a new task...">
+                    <button id="add-todo-btn">Add Task</button>
+                </div>
+                <div class="todo-filters">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="pending">Pending</button>
+                    <button class="filter-btn" data-filter="completed">Completed</button>
+                </div>
+                <ul id="todo-list" class="todo-list"></ul>
+                <button id="clear-completed-btn" class="clear-btn">Clear Completed</button>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
